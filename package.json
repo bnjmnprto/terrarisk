@@ -1,0 +1,1 @@
+{"name":"terrarisk-application","private":true,"type":"module","scripts":{"test":"node --test tests/web.test.mjs","check":"node --check web/app.js && node --check web/core.js"}}

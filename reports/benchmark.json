@@ -1,0 +1,23 @@
+{
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "engine": "shapely_reference",
+  "query": {
+    "cutoff": "2020-08-22T23:59:59Z",
+    "lookback_days": 7,
+    "buffer_m": 750
+  },
+  "repetitions": 5,
+  "cache": "no result cache; geometry already loaded in memory",
+  "seconds": [
+    0.45177158900014547,
+    0.3908549499999481,
+    0.3847974109999086,
+    0.4064326899999742,
+    0.4183331429999271
+  ],
+  "p50_seconds": 0.4064326899999742,
+  "p95_seconds": 0.44508389980010177,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "limitation": "Small local research benchmark, not API load or production service performance"
+}

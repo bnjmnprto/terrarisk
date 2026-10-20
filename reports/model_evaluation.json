@@ -1,0 +1,248 @@
+{
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "target": "At least one accepted VIIRS thermal detection in the tract during the next 7 days",
+  "interpretation": "Retrospective satellite-detection hindcast; not ignition, burned-area, default, or loss prediction",
+  "features": [
+    "log_count_7d",
+    "log_count_28d",
+    "log_frp_7d",
+    "log_area_km2",
+    "season_sin",
+    "season_cos"
+  ],
+  "horizon_days": 7,
+  "holdout_counties": [
+    "06055",
+    "06097"
+  ],
+  "partitions": {
+    "train": {
+      "rows": 10488,
+      "positives": 248,
+      "tracts": 152,
+      "counties": [
+        "06033",
+        "06095",
+        "06113"
+      ],
+      "first_cutoff": "2019-02-02T00:00:00+00:00",
+      "last_cutoff": "2020-05-23T00:00:00+00:00",
+      "last_label_end": "2020-05-30T00:00:00+00:00"
+    },
+    "calibration": {
+      "rows": 1064,
+      "positives": 28,
+      "tracts": 152,
+      "counties": [
+        "06033",
+        "06095",
+        "06113"
+      ],
+      "first_cutoff": "2020-06-06T00:00:00+00:00",
+      "last_cutoff": "2020-07-18T00:00:00+00:00",
+      "last_label_end": "2020-07-25T00:00:00+00:00"
+    },
+    "test": {
+      "rows": 834,
+      "positives": 24,
+      "tracts": 139,
+      "counties": [
+        "06055",
+        "06097"
+      ],
+      "first_cutoff": "2020-08-01T00:00:00+00:00",
+      "last_cutoff": "2020-09-05T00:00:00+00:00",
+      "last_label_end": "2020-09-12T00:00:00+00:00"
+    }
+  },
+  "random_state": 42,
+  "availability_mode": "reconstructed archive",
+  "status": "evaluated_research_only",
+  "baseline": {
+    "brier": 0.027975190134169495,
+    "log_loss": 0.13099856289114545,
+    "average_precision": 0.02877697841726619,
+    "roc_auc": 0.5
+  },
+  "additional_baselines": {
+    "recent_detection_persistence": {
+      "brier": 0.021481659626417765,
+      "log_loss": 0.0924181396367084,
+      "average_precision": 0.3332652060170046,
+      "roc_auc": 0.7652777777777777
+    },
+    "area_and_season_calibrated": {
+      "brier": 0.02412074450564658,
+      "log_loss": 0.08785044833518617,
+      "average_precision": 0.3061255851456251,
+      "roc_auc": 0.939454732510288
+    }
+  },
+  "models": {
+    "logistic": {
+      "raw": {
+        "brier": 0.018086047744514312,
+        "log_loss": 0.06760661812458107,
+        "average_precision": 0.5971701902499515,
+        "roc_auc": 0.9651234567901235
+      },
+      "sigmoid_calibrated": {
+        "brier": 0.017707692986427034,
+        "log_loss": 0.06717302071746789,
+        "average_precision": 0.5971701902499515,
+        "roc_auc": 0.9651234567901235
+      },
+      "reliability": [
+        {
+          "bin": "(-0.001, 0.02]",
+          "n": 628,
+          "mean_probability": 0.00564659801073501,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin": "(0.02, 0.05]",
+          "n": 101,
+          "mean_probability": 0.030183031896589146,
+          "observed_frequency": 0.0297029702970297
+        },
+        {
+          "bin": "(0.05, 0.1]",
+          "n": 68,
+          "mean_probability": 0.06568243285745433,
+          "observed_frequency": 0.08823529411764706
+        },
+        {
+          "bin": "(0.1, 0.2]",
+          "n": 14,
+          "mean_probability": 0.17020494799493616,
+          "observed_frequency": 0.14285714285714285
+        },
+        {
+          "bin": "(0.2, 0.5]",
+          "n": 8,
+          "mean_probability": 0.3068869260569461,
+          "observed_frequency": 0.375
+        },
+        {
+          "bin": "(0.5, 1.0]",
+          "n": 15,
+          "mean_probability": 0.7867291555661986,
+          "observed_frequency": 0.6666666666666666
+        }
+      ],
+      "brier_difference_bootstrap": {
+        "method": "paired target-week block bootstrap of model-minus-baseline Brier",
+        "draws": 1000,
+        "seed": 42,
+        "blocks": 6,
+        "p025_p50_p975": [
+          -0.023732120429543955,
+          -0.00972446552375346,
+          -0.001707276636641023
+        ],
+        "limitation": "Few, non-independent fire-season weeks and two counties; exploratory interval, not generalization evidence"
+      },
+      "brier_difference_vs_area_season": {
+        "method": "paired target-week block bootstrap of model-minus-baseline Brier",
+        "draws": 1000,
+        "seed": 42,
+        "blocks": 6,
+        "p025_p50_p975": [
+          -0.017364687722759443,
+          -0.006005300032737533,
+          0.00047672565432436054
+        ],
+        "limitation": "Few, non-independent fire-season weeks and two counties; exploratory interval, not generalization evidence"
+      },
+      "calibration_parameters": {
+        "slope": 0.8185575327933369,
+        "intercept": 0.04346161531383451
+      }
+    },
+    "gradient_boosting": {
+      "raw": {
+        "brier": 0.024758686711918994,
+        "log_loss": 0.08951186845651303,
+        "average_precision": 0.2900491401171854,
+        "roc_auc": 0.9389917695473251
+      },
+      "sigmoid_calibrated": {
+        "brier": 0.024007071839881128,
+        "log_loss": 0.08455429697081658,
+        "average_precision": 0.2900491401171854,
+        "roc_auc": 0.9389917695473251
+      },
+      "reliability": [
+        {
+          "bin": "(-0.001, 0.02]",
+          "n": 657,
+          "mean_probability": 0.002905835371371273,
+          "observed_frequency": 0.0015220700152207
+        },
+        {
+          "bin": "(0.02, 0.05]",
+          "n": 38,
+          "mean_probability": 0.0332996098824428,
+          "observed_frequency": 0.07894736842105263
+        },
+        {
+          "bin": "(0.05, 0.1]",
+          "n": 92,
+          "mean_probability": 0.06431566376725663,
+          "observed_frequency": 0.07608695652173914
+        },
+        {
+          "bin": "(0.1, 0.2]",
+          "n": 26,
+          "mean_probability": 0.1347318652243287,
+          "observed_frequency": 0.2692307692307692
+        },
+        {
+          "bin": "(0.2, 0.5]",
+          "n": 21,
+          "mean_probability": 0.285582672369332,
+          "observed_frequency": 0.2857142857142857
+        }
+      ],
+      "brier_difference_bootstrap": {
+        "method": "paired target-week block bootstrap of model-minus-baseline Brier",
+        "draws": 1000,
+        "seed": 42,
+        "blocks": 6,
+        "p025_p50_p975": [
+          -0.008401829574012898,
+          -0.0039107630069089815,
+          -0.00010335447196671431
+        ],
+        "limitation": "Few, non-independent fire-season weeks and two counties; exploratory interval, not generalization evidence"
+      },
+      "brier_difference_vs_area_season": {
+        "method": "paired target-week block bootstrap of model-minus-baseline Brier",
+        "draws": 1000,
+        "seed": 42,
+        "blocks": 6,
+        "p025_p50_p975": [
+          -0.0016371971600139615,
+          -0.00010675315841190985,
+          0.0011170920053230494
+        ],
+        "limitation": "Few, non-independent fire-season weeks and two counties; exploratory interval, not generalization evidence"
+      },
+      "calibration_parameters": {
+        "slope": 0.8736250496222305,
+        "intercept": 0.14418881766355984
+      }
+    }
+  },
+  "logistic_standardized_coefficients": {
+    "log_count_7d": 0.12723087970125657,
+    "log_count_28d": 0.10802968521792053,
+    "log_frp_7d": -0.01638932938305897,
+    "log_area_km2": 1.6225213973041555,
+    "season_sin": 0.22939856931712155,
+    "season_cos": 0.1815286196603406
+  },
+  "selection_policy": "Fixed logistic as interpretable research model; comparisons are exploratory, with no selection by test performance",
+  "development_note": "Area/season and persistence baselines added during exploratory development. This is not a preregistered confirmatory evaluation.",
+  "operationally_validated": false
+}

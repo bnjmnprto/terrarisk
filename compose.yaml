@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: terrarisk
+      POSTGRES_USER: terrarisk
+      POSTGRES_PASSWORD: ${TERRARISK_DB_PASSWORD:?Set a local development database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terrarisk -d terrarisk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  load:
+    build: .
+    command: ["python", "-m", "terrarisk.cli", "db-load"]
+    environment:
+      TERRARISK_DATABASE_URL: postgresql://terrarisk:${TERRARISK_DB_PASSWORD}@db:5432/terrarisk
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      TERRARISK_DATABASE_URL: postgresql://terrarisk:${TERRARISK_DB_PASSWORD}@db:5432/terrarisk
+    depends_on:
+      load:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+volumes:
+  postgres-data:

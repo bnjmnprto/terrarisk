@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "data_mode": "real_public_data",
+  "counties": {
+    "06033": "Lake",
+    "06055": "Napa",
+    "06095": "Solano",
+    "06097": "Sonoma",
+    "06113": "Yolo"
+  },
+  "tract_vintage": 2010,
+  "lending_year": 2019,
+  "metric_crs": 3310,
+  "files": {
+    "detections.parquet": {
+      "sha256": "f11f0ea14c9c2f0cf09ae133df893c91caeff451ad278fb2321bdda237e171b4",
+      "size_bytes": 1932567
+    },
+    "lending.parquet": {
+      "sha256": "88a72601fa9a1a9677739dc037ef5a4239bb6c120596a97be3ed2b593340a75f",
+      "size_bytes": 53466
+    },
+    "tracts.parquet": {
+      "sha256": "a9b186cacbe6322d18ab245abdf57fa47c48881c6dce89d3c49e40e4b5b3f386",
+      "size_bytes": 332232
+    }
+  },
+  "sources": [
+    {
+      "id": "firms_2019",
+      "filename": "viirs_snpp_us_2019.csv",
+      "format": "csv",
+      "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2019/viirs-snpp_2019_United_States.csv",
+      "publisher": "NASA LANCE/FIRMS",
+      "product": "VIIRS S-NPP 375m annual archive",
+      "observation_year": 2019,
+      "sha256": "368ddcfce96b63e6a61791809b959ea7e1d0322ff3de04bbd241a8fe75a43eef",
+      "size_bytes": 36202018,
+      "retrieved_at": "2026-10-20T21:17:32.402488+00:00",
+      "etag": "\"0e1e65b7bfb1bd51dc16ddc036b112bc\"",
+      "last_modified": "Tue, 24 Jun 2025 17:57:26 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "firms_2020",
+      "filename": "viirs_snpp_us_2020.csv",
+      "format": "csv",
+      "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_United_States.csv",
+      "publisher": "NASA LANCE/FIRMS",
+      "product": "VIIRS S-NPP 375m annual archive",
+      "observation_year": 2020,
+      "sha256": "309c1c97f0d81013a4ed28768c3078aafcf1cd49bc453b4591d66a5227dc8128",
+      "size_bytes": 53815954,
+      "retrieved_at": "2026-10-20T21:17:32.640849+00:00",
+      "etag": "\"9763c4b7f5fc844f33189a34f0fe605f\"",
+      "last_modified": "Tue, 24 Jun 2025 17:45:04 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "tracts_2019",
+      "filename": "cb_2019_06_tract_500k.zip",
+      "format": "zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2019/shp/cb_2019_06_tract_500k.zip",
+      "publisher": "US Census Bureau",
+      "product": "2019 cartographic tracts, 2010 definitions",
+      "boundary_vintage": 2010,
+      "sha256": "3918aab6601527187e4d668263c0a410935d7e6dcf274245297bbf40590eb736",
+      "size_bytes": 3929079,
+      "retrieved_at": "2026-10-20T21:17:36.545484+00:00",
+      "etag": null,
+      "last_modified": "Fri, 01 May 2020 17:26:29 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "hmda_06033",
+      "filename": "hmda_2019_06033.csv",
+      "format": "csv",
+      "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties=06033&years=2019&actions_taken=1",
+      "publisher": "CFPB / FFIEC",
+      "product": "HMDA Data Browser public modified data",
+      "activity_year": 2019,
+      "county_fips": "06033",
+      "sha256": "11a107ffdee6c0416fdf1f07522097c5b129a322944b41479ff521f51bbe5535",
+      "size_bytes": 721210,
+      "retrieved_at": "2026-10-20T21:17:43.154395+00:00",
+      "etag": "\"45108a9ec61062053aaec9392de45fa0-1\"",
+      "last_modified": "Thu, 30 Jul 2026 02:35:15 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "hmda_06055",
+      "filename": "hmda_2019_06055.csv",
+      "format": "csv",
+      "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties=06055&years=2019&actions_taken=1",
+      "publisher": "CFPB / FFIEC",
+      "product": "HMDA Data Browser public modified data",
+      "activity_year": 2019,
+      "county_fips": "06055",
+      "sha256": "63f80a4449b4ae5a7d2944cb7a1739c793ef15a805650af68b621b3c4cc36f5d",
+      "size_bytes": 1736244,
+      "retrieved_at": "2026-10-20T21:17:42.931622+00:00",
+      "etag": "\"fe33e9eada66ecca1d82421b2bf2a099-1\"",
+      "last_modified": "Thu, 30 Jul 2026 02:38:31 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "hmda_06095",
+      "filename": "hmda_2019_06095.csv",
+      "format": "csv",
+      "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties=06095&years=2019&actions_taken=1",
+      "publisher": "CFPB / FFIEC",
+      "product": "HMDA Data Browser public modified data",
+      "activity_year": 2019,
+      "county_fips": "06095",
+      "sha256": "d69b6aef784abe74f01ed22b12094d68beb2861eead1722a5d1c711740c21388",
+      "size_bytes": 7218077,
+      "retrieved_at": "2026-10-20T21:17:50.963255+00:00",
+      "etag": "\"72f8b046bfa22bafe15c140ef4c826d0-2\"",
+      "last_modified": "Thu, 30 Jul 2026 02:44:46 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "hmda_06097",
+      "filename": "hmda_2019_06097.csv",
+      "format": "csv",
+      "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties=06097&years=2019&actions_taken=1",
+      "publisher": "CFPB / FFIEC",
+      "product": "HMDA Data Browser public modified data",
+      "activity_year": 2019,
+      "county_fips": "06097",
+      "sha256": "da5836855fe32f74e4cbd8bf28951a182c6cdedf582908b525547c4a5540f0bb",
+      "size_bytes": 6504420,
+      "retrieved_at": "2026-10-20T21:17:50.692497+00:00",
+      "etag": "\"426de50c71bc374ba52fdedb913e4b9c-2\"",
+      "last_modified": "Thu, 30 Jul 2026 02:45:01 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    },
+    {
+      "id": "hmda_06113",
+      "filename": "hmda_2019_06113.csv",
+      "format": "csv",
+      "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties=06113&years=2019&actions_taken=1",
+      "publisher": "CFPB / FFIEC",
+      "product": "HMDA Data Browser public modified data",
+      "activity_year": 2019,
+      "county_fips": "06113",
+      "sha256": "619e856853eec47296a94edc59aa2eb8804b89189663f49448056480ea86956e",
+      "size_bytes": 2318887,
+      "retrieved_at": "2026-10-20T21:17:57.943718+00:00",
+      "etag": "\"cf7e679981f5c279b01a81ae4621a6ac-1\"",
+      "last_modified": "Thu, 30 Jul 2026 02:47:01 GMT",
+      "availability_policy": "retrieved_at is the only verified version-availability time"
+    }
+  ],
+  "quality": {
+    "firms": {
+      "firms_2019": {
+        "original_rows": 453400,
+        "bbox_rows": 4953,
+        "confidence_or_type_excluded_in_bbox": 1154,
+        "duplicate_observations_removed": 0,
+        "accepted_near_case": 2303
+      },
+      "firms_2020": {
+        "original_rows": 672822,
+        "bbox_rows": 24919,
+        "confidence_or_type_excluded_in_bbox": 2138,
+        "duplicate_observations_removed": 0,
+        "accepted_near_case": 16476
+      }
+    },
+    "hmda": {
+      "06033": {
+        "source_rows": 1827,
+        "cohort_rows": 547,
+        "excluded_outside_cohort": 1280,
+        "invalid_amount_rows": 0,
+        "unmatched_tract_rows": 0,
+        "unmatched_reported_amount": 0.0,
+        "retained_originations": 547,
+        "retained_reported_amount": 138575000.0,
+        "invalid_and_matched_rows": 0
+      },
+      "06055": {
+        "source_rows": 4371,
+        "cohort_rows": 922,
+        "excluded_outside_cohort": 3449,
+        "invalid_amount_rows": 0,
+        "unmatched_tract_rows": 0,
+        "unmatched_reported_amount": 0.0,
+        "retained_originations": 922,
+        "retained_reported_amount": 545860000.0,
+        "invalid_and_matched_rows": 0
+      },
+      "06095": {
+        "source_rows": 18249,
+        "cohort_rows": 5296,
+        "excluded_outside_cohort": 12953,
+        "invalid_amount_rows": 0,
+        "unmatched_tract_rows": 1,
+        "unmatched_reported_amount": 745000.0,
+        "retained_originations": 5295,
+        "retained_reported_amount": 2160665000.0,
+        "invalid_and_matched_rows": 0
+      },
+      "06097": {
+        "source_rows": 16382,
+        "cohort_rows": 3753,
+        "excluded_outside_cohort": 12629,
+        "invalid_amount_rows": 0,
+        "unmatched_tract_rows": 0,
+        "unmatched_reported_amount": 0.0,
+        "retained_originations": 3753,
+        "retained_reported_amount": 1975505000.0,
+        "invalid_and_matched_rows": 0
+      },
+      "06113": {
+        "source_rows": 5832,
+        "cohort_rows": 1711,
+        "excluded_outside_cohort": 4121,
+        "invalid_amount_rows": 0,
+        "unmatched_tract_rows": 0,
+        "unmatched_reported_amount": 0.0,
+        "retained_originations": 1711,
+        "retained_reported_amount": 687265000.0,
+        "invalid_and_matched_rows": 0
+      }
+    },
+    "tracts": 291,
+    "detections": 18779
+  },
+  "strict_available_at": "2026-10-20T21:17:57.943718+00:00"
+}

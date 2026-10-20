@@ -1,0 +1,17 @@
+{
+  "code_fingerprint": "1bc814bac1e1df9a37ef09782b6938c35cf77c9116e8339c31b3ff4493428609",
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "python_passed": 64,
+  "python_failed": 0,
+  "python_skipped": 4,
+  "node_passed": 5,
+  "node_failed": 0,
+  "coverage_percent": 79.47658402203857,
+  "offline_source_rebuild_byte_identical": true,
+  "postgis_integration": "not_executed",
+  "container_build": "not_executed",
+  "visual_browser_qa": "not_executed",
+  "remote_deployment": "not_attempted",
+  "ci_execution": "configured_not_executed",
+  "production_ready": false
+}

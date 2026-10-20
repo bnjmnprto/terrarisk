@@ -1,0 +1,19 @@
+{
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "byte_identical": true,
+  "files": {
+    "detections.parquet": {
+      "sha256": "f11f0ea14c9c2f0cf09ae133df893c91caeff451ad278fb2321bdda237e171b4",
+      "size_bytes": 1932567
+    },
+    "lending.parquet": {
+      "sha256": "88a72601fa9a1a9677739dc037ef5a4239bb6c120596a97be3ed2b593340a75f",
+      "size_bytes": 53466
+    },
+    "tracts.parquet": {
+      "sha256": "a9b186cacbe6322d18ab245abdf57fa47c48881c6dce89d3c49e40e4b5b3f386",
+      "size_bytes": 332232
+    }
+  },
+  "method": "Rebuild from locally cached originals whose source hashes were reverified"
+}

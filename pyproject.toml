@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "terrarisk"
+version = "0.1.0"
+description = "Reproducible satellite-observation and mortgage-origination geography research"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0,<3", "pandas>=2.2,<4", "geopandas>=1.0,<2", "shapely>=2.0,<3",
+  "pyproj>=3.6,<4", "pyarrow>=18,<27", "scipy>=1.14,<2", "scikit-learn>=1.5,<2",
+  "fastapi>=0.115,<1", "uvicorn>=0.32,<1", "httpx[socks]>=0.28,<1", "psycopg[binary]>=3.2,<4"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.8,<1"]
+
+[project.scripts]
+terrarisk = "terrarisk.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["postgis: requires TERRARISK_TEST_DSN and a disposable PostgreSQL/PostGIS database", "realdata: verifies the bundled real public extract"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]

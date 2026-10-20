@@ -1,0 +1,91 @@
+{
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "cutoff": "2020-08-22T23:59:59Z",
+  "lookback_days": 7,
+  "results": [
+    {
+      "buffer_m": 375,
+      "area_allocated_lending_proxy": 128721629.56746334,
+      "kind": "conditional_assumption_sensitivity",
+      "seed": 42,
+      "draws": 2000,
+      "concentration": 20,
+      "stress_fraction": 0.1,
+      "allocated_lending_p05_p50_p95": [
+        117662405.43481955,
+        128598905.76928757,
+        141242566.59199345
+      ],
+      "illustrative_stress_amount_p05_p50_p95": [
+        11766240.543481955,
+        12859890.576928757,
+        14124256.659199346
+      ],
+      "interpretation": "Simulation quantiles conditional on assumptions; not a confidence interval or loss forecast",
+      "assumptions": [
+        "Mean within-tract lending share equals circular-buffer area share",
+        "Beta dispersion concentration is user assumed, not fitted to collateral locations",
+        "Tracts are simulated independently; this omits correlated spatial allocation error",
+        "Aggregate public loan rounding moves jointly inside +/- $5,000 per origination",
+        "Stress fraction is a hypothetical multiplier on a lending proxy, not PD, LGD, or a damage estimate",
+        "Sensor miss rates, cloud effects, and true property locations remain unidentified"
+      ]
+    },
+    {
+      "buffer_m": 750,
+      "area_allocated_lending_proxy": 166325012.19087085,
+      "kind": "conditional_assumption_sensitivity",
+      "seed": 42,
+      "draws": 2000,
+      "concentration": 20,
+      "stress_fraction": 0.1,
+      "allocated_lending_p05_p50_p95": [
+        153420895.01437953,
+        166154833.62324104,
+        178589367.81556052
+      ],
+      "illustrative_stress_amount_p05_p50_p95": [
+        15342089.501437955,
+        16615483.362324104,
+        17858936.78155605
+      ],
+      "interpretation": "Simulation quantiles conditional on assumptions; not a confidence interval or loss forecast",
+      "assumptions": [
+        "Mean within-tract lending share equals circular-buffer area share",
+        "Beta dispersion concentration is user assumed, not fitted to collateral locations",
+        "Tracts are simulated independently; this omits correlated spatial allocation error",
+        "Aggregate public loan rounding moves jointly inside +/- $5,000 per origination",
+        "Stress fraction is a hypothetical multiplier on a lending proxy, not PD, LGD, or a damage estimate",
+        "Sensor miss rates, cloud effects, and true property locations remain unidentified"
+      ]
+    },
+    {
+      "buffer_m": 1500,
+      "area_allocated_lending_proxy": 247939789.1180151,
+      "kind": "conditional_assumption_sensitivity",
+      "seed": 42,
+      "draws": 2000,
+      "concentration": 20,
+      "stress_fraction": 0.1,
+      "allocated_lending_p05_p50_p95": [
+        233375637.14294195,
+        247516848.47811484,
+        262021192.46911177
+      ],
+      "illustrative_stress_amount_p05_p50_p95": [
+        23337563.714294195,
+        24751684.847811487,
+        26202119.24691118
+      ],
+      "interpretation": "Simulation quantiles conditional on assumptions; not a confidence interval or loss forecast",
+      "assumptions": [
+        "Mean within-tract lending share equals circular-buffer area share",
+        "Beta dispersion concentration is user assumed, not fitted to collateral locations",
+        "Tracts are simulated independently; this omits correlated spatial allocation error",
+        "Aggregate public loan rounding moves jointly inside +/- $5,000 per origination",
+        "Stress fraction is a hypothetical multiplier on a lending proxy, not PD, LGD, or a damage estimate",
+        "Sensor miss rates, cloud effects, and true property locations remain unidentified"
+      ]
+    }
+  ]
+}
