@@ -1,8 +1,11 @@
 {
   "reviewed_on": "2026-12-02",
-  "method": "Assistant inspection of actual Chromium screenshots; automated functional assertions are recorded separately",
+  "method": "Assistant inspection of real Chromium screenshots from the PostGIS-backed Compose CI application",
   "code_fingerprint": "3b2819217c57e1fbfd6a458b9989e1a464c5f3d8929bfb2088bb3305bc8db373",
   "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "ci_run_url": "https://github.com/bnjmnprto/terrarisk/actions/runs/47000041367",
+  "ci_source_commit": "ffe455b515acc56dd8dd56a6f7cd064576ec7f9e",
+  "archive_sha256": "be015627a3552b46f41a9e31f0b721b79391f41ff6d460eba2541ee2855a64eb",
   "inspected_widths": [
     1440,
     768,
@@ -15,29 +18,29 @@
     "sources"
   ],
   "browser_runtime": {
-    "chromium_version": "158.0.8127.0",
+    "chromium_version": "151.0.7922.34",
     "playwright_version": "1.62.0"
   },
   "screenshots": [
     {
       "path": "docs/images/model-evaluation.png",
-      "sha256": "f86b7686a1aceb743a87b0920c280df4a7dc59a009f258630ae236f864f4c738"
+      "sha256": "c3009ca88f3b8541459feb4d148c54dc034c690dc8cfa1960ae17ac683f52d89"
     },
     {
       "path": "docs/images/replay-desktop.png",
-      "sha256": "59e7000bc5a4772d1386dda970d29def9391a804db8a8d3a8a33b2dd15258bf5"
+      "sha256": "ef28b8edee483e39461c1c4cc371f2296c9beb7adf00bdf170b4a92186d3153b"
     },
     {
       "path": "docs/images/replay-mobile.png",
-      "sha256": "ac424c436ef3078e856fbecd9e31490b3fa92ffea5b31faf81fc64feb46868af"
+      "sha256": "11a1ae7b012969215da713b40875c5ac3fffe143ed804b3c80cdf79dbecc0167"
     },
     {
       "path": "docs/images/source-ledger.png",
-      "sha256": "5c0037a2c637a412010bd9444e4eb4b6d759c9f1110d40eb8f698785ee7ab4eb"
+      "sha256": "d1c250810492705b35ed15117affe12258f1365d8c1beca52fc16998c02e2364"
     },
     {
       "path": "docs/images/uncertainty-lab.png",
-      "sha256": "8444482249e4be5974079d1c5491ecebe5e04e4dc091ae4399d0407570243da9"
+      "sha256": "bb94b287b5185ded23a236cdb34d4558c676130e2458eef01d55f915c56843ce"
     }
   ],
   "limits": [

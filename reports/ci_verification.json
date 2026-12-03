@@ -1,0 +1,92 @@
+{
+  "repository": "bnjmnprto/terrarisk",
+  "run_id": 47000041367,
+  "run_url": "https://github.com/bnjmnprto/terrarisk/actions/runs/47000041367",
+  "head_sha": "ffe455b515acc56dd8dd56a6f7cd064576ec7f9e",
+  "tree_sha": "47dce27602479b66d3a05861eba176969406e53d",
+  "workflow": "Research, PostGIS, and application checks",
+  "conclusion": "success",
+  "created_at": "2026-12-03T00:03:23Z",
+  "updated_at": "2026-12-03T00:06:03Z",
+  "code_fingerprint": "3b2819217c57e1fbfd6a458b9989e1a464c5f3d8929bfb2088bb3305bc8db373",
+  "bundle_id": "88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47",
+  "jobs": [
+    {
+      "id": 143889831605,
+      "name": "postgis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143889832258,
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143889832304,
+      "name": "research",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "tests": {
+    "research": {
+      "passed": 69,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgis": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "node_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "artifacts": [
+    {
+      "id": 15669906082,
+      "name": "research-checks",
+      "sha256": "sha256:bb9d079bd5c4cbfb6870f8402edee83cb37b25ff36015416bf239352f86423f7",
+      "size_in_bytes": 28381,
+      "expires_at": "2027-03-03T00:03:23Z"
+    },
+    {
+      "id": 15668954306,
+      "name": "postgis-checks",
+      "sha256": "sha256:7004afcf8d64b0ebccd63adf7334cac5e2fd6c3fc28295eea5b7497ccc0e1f4e",
+      "size_in_bytes": 438,
+      "expires_at": "2027-03-03T00:03:23Z"
+    },
+    {
+      "id": 15667609440,
+      "name": "application-browser-checks",
+      "sha256": "sha256:be015627a3552b46f41a9e31f0b721b79391f41ff6d460eba2541ee2855a64eb",
+      "size_in_bytes": 3900682,
+      "expires_at": "2027-03-03T00:03:23Z"
+    }
+  ],
+  "source": "GitHub Actions run/job metadata, executed pytest and TAP job logs, code fingerprint emitted by the research job; browser JUnit verified from the downloaded artifact",
+  "scheduled_refreshes": [
+    {
+      "id": 46617450915,
+      "head_sha": "ab75fbbc70623ffbe39acc35bb0638df35d198d8",
+      "conclusion": "success",
+      "created_at": "2026-12-01T09:32:15Z"
+    },
+    {
+      "id": 41292865816,
+      "head_sha": "ab75fbbc70623ffbe39acc35bb0638df35d198d8",
+      "conclusion": "success",
+      "created_at": "2026-11-01T09:22:31Z"
+    }
+  ]
+}

@@ -17,13 +17,17 @@
   "coverage_percent": 79.47658402203857,
   "retained_source_rebuild_receipt_byte_identical": true,
   "source_rebuild_scope": "Initial research checkpoint; current bundled bytes still match",
-  "ci_execution": "not_recorded",
-  "ci_run_url": null,
-  "postgis_integration": "not_currently_verified",
-  "container_and_compose": "not_currently_verified",
-  "browser_postgis_tests": null,
+  "ci_execution": "passed",
+  "ci_run_url": "https://github.com/bnjmnprto/terrarisk/actions/runs/47000041367",
+  "postgis_integration": "passed_in_ci",
+  "container_and_compose": "passed_in_ci",
+  "browser_postgis_tests": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
   "visual_browser_qa": "screenshots_reviewed",
   "remote_deployment": "not_attempted",
-  "portfolio_release_verified": false,
+  "portfolio_release_verified": true,
   "production_ready": false
 }

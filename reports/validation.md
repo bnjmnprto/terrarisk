@@ -1,6 +1,6 @@
 # Verification evidence — 2026-12-02
 
-Status: **research release; verification in progress**.
+Status: **verified portfolio research release**.
 
 | Check | Executed evidence |
 |---|---|
@@ -10,8 +10,8 @@ Status: **research release; verification in progress**.
 | Real source bundle | Eight original receipts; current derived file hashes verified |
 | Historical reconstruction receipt | Initial checkpoint rebuilt the three Parquet files byte for byte; current bundle matches that receipt; this does not claim a fresh original-data download |
 | Chromium reference-backend flows | 10 passed, 0 failed; see browser.xml |
-| GitHub Actions | not_recorded; receipt must match the current code fingerprint |
-| PostGIS and full Compose application | not_currently_verified; database parity and browser-through-database checks are distinct |
+| GitHub Actions | [passed](https://github.com/bnjmnprto/terrarisk/actions/runs/47000041367); receipt must match the current code fingerprint |
+| PostGIS and full Compose application | passed_in_ci; database parity and browser-through-database checks are distinct |
 | Rendered screenshot review | screenshots_reviewed; desktop, tablet, and phone widths; see browser_review.json |
 | Live hosting | No remote application deployed |
 

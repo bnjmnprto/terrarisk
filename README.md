@@ -2,12 +2,16 @@
 
 **Satellite observations, historical lending geography, and uncertainty you can inspect.**
 
+**Verified portfolio research release:** 69 research tests, 4 PostGIS tests,
+10 Chromium tests through the Compose stack, and 5 JavaScript helper tests passed.
+[Executed evidence](reports/validation.md) · [Demonstration](docs/demo_walkthrough.md)
+
 TERRARISK is an employer-facing research platform built around California's
 2020 North Bay wildfire season. It combines real NASA LANCE/FIRMS VIIRS S-NPP
 observations, publicly modified 2019 HMDA originations, and Census tract
 boundaries. Python implements validated acquisition, a readable spatial
 reference engine, and a satellite-detection hindcast. PostgreSQL/PostGIS provides
-the production spatial SQL implementation. FastAPI serves an interactive map,
+the database spatial SQL implementation. FastAPI serves an interactive map,
 historical replay, scenario sensitivity, model diagnostics, and a source ledger.
 
 The bundled reference engine and API work without database setup or source

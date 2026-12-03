@@ -32,7 +32,7 @@ flowchart TD
   California Albers (EPSG:3310). Distance in longitude/latitude degrees is invalid.
 * Union detection buffers before intersecting tracts. Repeated observations
   must not multiply geographic area or lending volume.
-* PostgreSQL/PostGIS is the production analytical store. A Shapely implementation
+* PostgreSQL/PostGIS is the database analytical store. A Shapely implementation
   is a readable reference and portable offline backend; parity is an explicit test.
 * Deterministic Python commands and GitHub Actions orchestrate this bounded
   research pipeline. A distributed scheduler is deferred until data scale
