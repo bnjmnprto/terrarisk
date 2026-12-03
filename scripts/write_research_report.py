@@ -1,7 +1,6 @@
 """Regenerate the narrative's numeric tables from the verified real bundle."""
 
 import json
-from pathlib import Path
 
 import pandas as pd
 
@@ -54,7 +53,7 @@ def main():
     comparison = evaluation["models"]["logistic"]["brier_difference_vs_area_season"]["p025_p50_p975"]
     lines.extend(["", f"The paired target-week bootstrap Brier-difference interval for the full logistic model versus the area/season baseline is [{comparison[0]:.5f}, {comparison[2]:.5f}]. Negative favors the full model; this interval includes zero. There are only 24 positive test labels, six weeks, and two held-out counties. Comparisons are exploratory, not confirmatory or operational validation.",
         "", "## Interpretation and next gate", "", "Exact source versions were retrieved in 2026. This is observation-time archive reconstruction; strict historical version availability is unsupported. The source ledger and README identify the case's cohort, exclusions, geography, and data versions.",
-        "", "Read `validation.md` for executed checks. PostGIS parity, the container build, and visual browser QA remain pending in this checkpoint. Do not advertise this build as a production bank-risk model or a verified deployment.", ""])
+        "", "Read `validation.md` for the current source-specific research, PostGIS, Compose, browser, and rendered-review evidence. A passing application stack is a portfolio research result; it does not establish a production bank-risk model or a remotely hosted service.", ""])
     (reports / "case_study.md").write_text("\n".join(lines))
     print("Regenerated case study, replay, and sensitivity artifacts from verified inputs")
 

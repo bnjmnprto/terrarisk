@@ -3,9 +3,10 @@ import {dateAt, dayIndex, money, overlapColor, escapeText as esc, queryFor, crea
 const $ = id => document.getElementById(id);
 const number = value => Number(value).toLocaleString('en-US');
 const percent = value => `${(value * 100).toFixed(1)}%`;
+const externalIcon = '<svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 let catalog, geography, project, replay, selected, currentGeneration = 0, playTimer, zoom = 1;
 const paths = new Map();
-let busy = false, playing = false;
+let busy = false, playing = false, sensitivityGeneration = 0;
 
 async function getJSON(path) {
   const response = await fetch(path, {headers: {Accept: 'application/json'}});
@@ -18,6 +19,13 @@ async function getJSON(path) {
 }
 function showError(error) { $('error').textContent = error.message; $('error').hidden = false; }
 function clearError() { $('error').hidden = true; }
+function disableExport() { $('export').removeAttribute('href'); $('export').setAttribute('aria-disabled', 'true'); }
+function invalidateSensitivity() {
+  ++sensitivityGeneration;
+  $('sensitivity-results').textContent = 'Run the simulation for the selected replay and assumptions.';
+  $('sensitivity-results').removeAttribute('aria-busy');
+  $('run-sensitivity').disabled = busy || !replay;
+}
 function query() { return queryFor($('replay-date').value, $('lookback').value, $('radius').value, $('mode').value); }
 function displayDate(date) { return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC'}).toUpperCase(); }
 function setDate(index) { $('date-range').value = index; $('replay-date').value = dateAt(index); }
@@ -84,7 +92,8 @@ function drawTimeline(data) {
 async function updateReplay() {
   if (!catalog) return;
   const generation = ++currentGeneration;
-  busy = true; clearError(); $('view-replay').setAttribute('aria-busy', 'true');
+  busy = true; clearError(); disableExport(); $('view-replay').setAttribute('aria-busy', 'true');
+  invalidateSensitivity();
   $('data-status').textContent = 'Calculating replay';
   const params = query();
   try {
@@ -107,9 +116,8 @@ async function updateReplay() {
     drawTimeline(timeline);
     inspect(selected || result.tracts[0].geoid);
     $('export').href = `/api/export?${params}`;
+    $('export').removeAttribute('aria-disabled');
     $('data-status').textContent = 'Verified public data';
-    // Scenario output is tied to the prior date; clear it when replay inputs change.
-    $('sensitivity-results').innerHTML = '<p class="muted">Run the simulation for the selected replay date and observation window.</p>';
   } catch (error) {
     if (generation !== currentGeneration) return;
     showError(error); stopPlaying();
@@ -120,15 +128,18 @@ async function updateReplay() {
     $('map-observations').innerHTML = ''; $('timeline').innerHTML = '';
     $('tract-title').textContent = 'Replay unavailable';
     $('tract-detail').textContent = 'No result is available for the selected mode and date.';
-    $('export').removeAttribute('href'); $('data-status').textContent = 'Replay unavailable';
+    disableExport(); $('data-status').textContent = 'Replay unavailable';
     $('availability-note').textContent = 'The selected replay was not produced. Previously displayed analysis values have been cleared.';
     $('sensitivity-results').textContent = 'No scenario result is available for this replay selection.';
   } finally {
-    if (generation === currentGeneration) { busy = false; $('view-replay').removeAttribute('aria-busy'); }
+    if (generation === currentGeneration) {
+      busy = false; $('view-replay').removeAttribute('aria-busy');
+      $('run-sensitivity').disabled = !replay;
+    }
   }
 }
 
-function stopPlaying() { playing = false; clearTimeout(playTimer); $('play').textContent = '▶ Play'; $('play').setAttribute('aria-pressed', 'false'); }
+function stopPlaying() { playing = false; clearTimeout(playTimer); $('play').textContent = 'Play'; $('play').setAttribute('aria-pressed', 'false'); }
 async function playNext() {
   if (!playing) return;
   if (!busy) {
@@ -140,12 +151,27 @@ async function playNext() {
 }
 
 async function runSensitivity() {
+  if (busy || !replay) return;
+  const generation = ++sensitivityGeneration;
   clearError(); $('run-sensitivity').disabled = true;
   const params = query(); params.set('concentration', $('concentration').value); params.set('stress_fraction', $('stress').value);
+  $('sensitivity-results').textContent = 'Calculating conditional sensitivity…';
+  $('sensitivity-results').setAttribute('aria-busy', 'true');
   try {
     const data = await getJSON(`/api/sensitivity?${params}`);
-    $('sensitivity-results').innerHTML = `<article class="panel"><h3 class="table-caption">${displayDate($('replay-date').value)} · ${$('lookback').value}-day observation window</h3><div class="table-wrap"><table><thead><tr><th>PROXIMITY RADIUS</th><th>AREA-ALLOCATED PROXY</th><th>ALLOCATION RANGE · P05–P95</th><th>HYPOTHETICAL STRESS · P05–P95</th></tr></thead><tbody>${data.results.map(row => `<tr><td>${number(row.buffer_m)} m</td><td>${money(row.area_allocated_lending_proxy)}</td><td>${money(row.allocated_lending_p05_p50_p95[0])} – ${money(row.allocated_lending_p05_p50_p95[2])}<small>Median ${money(row.allocated_lending_p05_p50_p95[1])}</small></td><td>${money(row.illustrative_stress_amount_p05_p50_p95[0])} – ${money(row.illustrative_stress_amount_p05_p50_p95[2])}</td></tr>`).join('')}</tbody></table></div><div class="metric-note">2,000 reproducible draws per radius · seed 42 · beta concentration ${$('concentration').value} · assumed stress multiplier ${percent(Number($('stress').value))}. These ranges depend on assumptions and don’t estimate bank losses.</div></article>`;
-  } catch (error) { showError(error); } finally { $('run-sensitivity').disabled = false; }
+    // A newer replay or assumption change supersedes this request, even if it succeeds.
+    if (generation !== sensitivityGeneration) return;
+    $('sensitivity-results').innerHTML = `<article class="panel"><h3 class="table-caption">${displayDate(data.cutoff.slice(0, 10))} · ${data.lookback_days}-day observation window</h3><div class="table-wrap"><table><thead><tr><th>PROXIMITY RADIUS</th><th>AREA-ALLOCATED PROXY</th><th>ALLOCATION RANGE · P05–P95</th><th>HYPOTHETICAL STRESS · P05–P95</th></tr></thead><tbody>${data.results.map(row => `<tr><td>${number(row.buffer_m)} m</td><td>${money(row.area_allocated_lending_proxy)}</td><td>${money(row.allocated_lending_p05_p50_p95[0])} – ${money(row.allocated_lending_p05_p50_p95[2])}<small>Median ${money(row.allocated_lending_p05_p50_p95[1])}</small></td><td>${money(row.illustrative_stress_amount_p05_p50_p95[0])} – ${money(row.illustrative_stress_amount_p05_p50_p95[2])}</td></tr>`).join('')}</tbody></table></div><div class="metric-note">2,000 reproducible draws per radius · seed 42 · beta concentration ${params.get('concentration')} · assumed stress multiplier ${percent(Number(params.get('stress_fraction')))}. These ranges depend on assumptions and don’t estimate bank losses.</div></article>`;
+  } catch (error) {
+    if (generation !== sensitivityGeneration) return;
+    $('sensitivity-results').textContent = 'No sensitivity result is available for this request.';
+    showError(error);
+  } finally {
+    if (generation === sensitivityGeneration) {
+      $('run-sensitivity').disabled = busy || !replay;
+      $('sensitivity-results').removeAttribute('aria-busy');
+    }
+  }
 }
 
 async function loadModel() {
@@ -161,7 +187,7 @@ async function loadModel() {
 
 function showSources() {
   const quality = Object.entries(catalog.quality.hmda);
-  $('source-results').innerHTML = `<article class="panel"><h3 class="table-caption">Public source ledger</h3><div class="table-wrap"><table class="source-table"><thead><tr><th>PUBLISHER & SOURCE</th><th>OBSERVATION / ACTIVITY YEAR</th><th>EXACT VERSION RETRIEVED · UTC</th><th>ORIGINAL SHA-256</th></tr></thead><tbody>${catalog.sources.map(source => `<tr><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.publisher)} ↗</a><small>${esc(source.filename)}</small></td><td>${source.observation_year || source.activity_year || '2019 boundaries / 2010 definitions'}</td><td>${esc(source.retrieved_at.slice(0, 19).replace('T', ' '))}</td><td class="hash">${esc(source.sha256)}</td></tr>`).join('')}</tbody></table></div></article><article class="panel" style="margin-top:20px"><h3 class="table-caption">Mortgage-cohort reconciliation</h3><div class="table-wrap"><table><thead><tr><th>COUNTY</th><th>DOWNLOADED ORIGINATIONS</th><th>ELIGIBLE COHORT</th><th>UNMATCHED TRACT</th><th>RETAINED</th><th>REPORTED AMOUNT RETAINED</th></tr></thead><tbody>${quality.map(([code, q]) => `<tr><td>${esc(catalog.counties[code])}</td><td>${number(q.source_rows)}</td><td>${number(q.cohort_rows)}</td><td>${number(q.unmatched_tract_rows)}</td><td>${number(q.retained_originations)}</td><td>${money(q.retained_reported_amount)}</td></tr>`).join('')}</tbody></table></div><div class="metric-note">Cohort: 2019 originations, home purchase, first lien, owner occupied, site built, 1–4 units; excludes reverse, open-end, and commercial-purpose credit. Unmatched and invalid records are audited rather than assigned invented locations.</div></article><div class="section-grid"><article class="panel"><h3>Satellite-observation contract</h3><p>${number(catalog.quality.detections)} accepted observations across 2019–2020 near the five counties. VIIRS S-NPP only; nominal/high confidence; source type 0. Repeated acquisitions remain observations, not separate fires.</p><p>Clouds, smoke, overpass timing, agricultural burning, and detection thresholds affect the record. The nominal 375 metre pixel size isn’t a property location or a fixed circular footprint.</p></article><article class="panel"><h3>Version and geography contract</h3><p>2010 tract definitions from the 2019 Census cartographic boundary product match the 2019 lending data. Full polygons support area calculations in California Albers; the map simplifies geometry for display.</p><p>Bundle fingerprint:</p><div class="hash">${esc(catalog.bundle_id)}</div><p>Strict historical availability is unsupported before these exact input versions were retrieved. The API rejects that replay instead of substituting later knowledge.</p></article></div>`;
+  $('source-results').innerHTML = `<article class="panel"><h3 class="table-caption">Public source ledger</h3><div class="table-wrap"><table class="source-table"><thead><tr><th>PUBLISHER & SOURCE</th><th>OBSERVATION / ACTIVITY YEAR</th><th>EXACT VERSION RETRIEVED · UTC</th><th>ORIGINAL SHA-256</th></tr></thead><tbody>${catalog.sources.map(source => `<tr><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.publisher)} ${externalIcon}</a><small>${esc(source.filename)}</small></td><td>${source.observation_year || source.activity_year || '2019 boundaries / 2010 definitions'}</td><td>${esc(source.retrieved_at.slice(0, 19).replace('T', ' '))}</td><td class="hash">${esc(source.sha256)}</td></tr>`).join('')}</tbody></table></div></article><article class="panel" style="margin-top:20px"><h3 class="table-caption">Mortgage-cohort reconciliation</h3><div class="table-wrap"><table><thead><tr><th>COUNTY</th><th>DOWNLOADED ORIGINATIONS</th><th>ELIGIBLE COHORT</th><th>UNMATCHED TRACT</th><th>RETAINED</th><th>REPORTED AMOUNT RETAINED</th></tr></thead><tbody>${quality.map(([code, q]) => `<tr><td>${esc(catalog.counties[code])}</td><td>${number(q.source_rows)}</td><td>${number(q.cohort_rows)}</td><td>${number(q.unmatched_tract_rows)}</td><td>${number(q.retained_originations)}</td><td>${money(q.retained_reported_amount)}</td></tr>`).join('')}</tbody></table></div><div class="metric-note">Cohort: 2019 originations, home purchase, first lien, owner occupied, site built, 1–4 units; excludes reverse, open-end, and commercial-purpose credit. Unmatched and invalid records are audited rather than assigned invented locations.</div></article><div class="section-grid"><article class="panel"><h3>Satellite-observation contract</h3><p>${number(catalog.quality.detections)} accepted observations across 2019–2020 near the five counties. VIIRS S-NPP only; nominal/high confidence; source type 0. Repeated acquisitions remain observations, not separate fires.</p><p>Clouds, smoke, overpass timing, agricultural burning, and detection thresholds affect the record. The nominal 375 metre pixel size isn’t a property location or a fixed circular footprint.</p></article><article class="panel"><h3>Version and geography contract</h3><p>2010 tract definitions from the 2019 Census cartographic boundary product match the 2019 lending data. Full polygons support area calculations in California Albers; the map simplifies geometry for display.</p><p>Bundle fingerprint:</p><div class="hash">${esc(catalog.bundle_id)}</div><p>Strict historical availability is unsupported before these exact input versions were retrieved. The API rejects that replay instead of substituting later knowledge.</p></article></div>`;
 }
 
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
@@ -175,10 +201,11 @@ $('date-range').addEventListener('change', () => { setDate($('date-range').value
 $('date-range').addEventListener('input', () => { $('replay-date').value = dateAt($('date-range').value); });
 for (const name of ['radius', 'lookback', 'mode']) $(name).addEventListener('change', () => { stopPlaying(); updateReplay(); });
 $('show-fires').addEventListener('change', () => { $('map-observations').style.display = $('show-fires').checked ? '' : 'none'; });
-$('play').addEventListener('click', () => { if (playing) { stopPlaying(); return; } playing = true; $('play').textContent = 'Ⅱ Pause'; $('play').setAttribute('aria-pressed', 'true'); playNext(); });
+$('play').addEventListener('click', () => { if (playing) { stopPlaying(); return; } playing = true; $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true'); playNext(); });
 function zoomMap(value) { zoom = Math.max(1, Math.min(4, value)); $('map').setAttribute('viewBox', `${425 - 425 / zoom} ${260 - 260 / zoom} ${850 / zoom} ${520 / zoom}`); }
 $('zoom-in').addEventListener('click', () => zoomMap(zoom * 1.3)); $('zoom-out').addEventListener('click', () => zoomMap(zoom / 1.3)); $('zoom-reset').addEventListener('click', () => zoomMap(1));
-$('concentration').addEventListener('input', () => { $('concentration-value').textContent = $('concentration').value; });
+$('concentration').addEventListener('input', () => { $('concentration-value').textContent = $('concentration').value; invalidateSensitivity(); });
+$('stress').addEventListener('change', invalidateSensitivity);
 $('run-sensitivity').addEventListener('click', runSensitivity);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlaying(); });
 

@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.8,<1"]
+browser = ["playwright==1.62.0"]
 
 [project.scripts]
 terrarisk = "terrarisk.cli:main"
@@ -22,7 +23,7 @@ terrarisk = "terrarisk.cli:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-markers = ["postgis: requires TERRARISK_TEST_DSN and a disposable PostgreSQL/PostGIS database", "realdata: verifies the bundled real public extract"]
+markers = ["postgis: requires TERRARISK_TEST_DSN and a disposable PostgreSQL/PostGIS database", "realdata: verifies the bundled real public extract", "browser: opt-in Chromium end-to-end checks; set TERRARISK_BROWSER_TESTS=1"]
 
 [tool.ruff]
 line-length = 100

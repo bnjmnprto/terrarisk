@@ -1,43 +1,45 @@
-# Validation checkpoint — 20 October 2026
+# Verification evidence — 2026-12-02
 
-Status: **verified local research checkpoint; service deployment gates remain open**.
+Status: **research release; verification in progress**.
 
-| Check | Evidence / status |
+| Check | Executed evidence |
 |---|---|
-| Python automated tests | 64 passed, 0 failed, 4 explicit PostGIS skips |
-| JavaScript helper tests | 5 passed, 0 failed |
-| JavaScript module syntax | `node --check web/app.js` and `web/core.js` passed |
-| Python line coverage | 79.5% of instrumented Python statements; coverage is not a correctness claim |
-| Real public data | Eight original receipts; all derived file hashes verified |
-| Source reconstruction | All three Parquet files rebuilt byte for byte from the cached verified originals |
-| Spatial/reference core | Circle-area expectation, duplicate-buffer union, monotonicity, boundaries, future exclusion, strict availability |
-| Cohort accounting | Matched originations/amounts reconcile; one unmatched tract record explicitly excluded |
-| Actual model execution | Temporal purge and county holdout; calibration, baselines, ablation, bootstrap; held-out scores independently reconciled |
-| API/application assets | Real HTTP flow/error/export checks; static assets served; Node presentation math and syntax verified |
-| PostGIS execution | **Not executed**; four tests skip without `TERRARISK_TEST_DSN` |
-| Container/Compose execution | **Not executed**; Docker unavailable |
-| Visual browser QA | **Not executed**; required browser-control capability unavailable |
-| GitHub Actions | Workflows prepared; no remote run claimed |
-| Publication | No application deployed; no existing GitHub project modified |
+| Python research tests | 69 passed, 0 failed; integration suites are selected separately |
+| JavaScript helpers | 5 passed, 0 failed; module syntax checked separately |
+| Python line coverage | 79.5% of instrumented statements; coverage is not a correctness claim |
+| Real source bundle | Eight original receipts; current derived file hashes verified |
+| Historical reconstruction receipt | Initial checkpoint rebuilt the three Parquet files byte for byte; current bundle matches that receipt; this does not claim a fresh original-data download |
+| Chromium reference-backend flows | 10 passed, 0 failed; see browser.xml |
+| GitHub Actions | not_recorded; receipt must match the current code fingerprint |
+| PostGIS and full Compose application | not_currently_verified; database parity and browser-through-database checks are distinct |
+| Rendered screenshot review | screenshots_reviewed; desktop, tablet, and phone widths; see browser_review.json |
+| Live hosting | No remote application deployed |
 
-The database limitation is an environment constraint, not a passing integration
-test. Browser layout and interactions require real browser QA. The API test client
-and Node helpers do not substitute for that check. The test run records one
-upstream Starlette deprecation warning about its HTTPX test transport; it did not
-fail the checks, and dependency versions are locked.
+The CI receipt records the tested commit and the three actual job conclusions.
+Changing source code makes that receipt stale until a new matching run is saved.
+Screenshot hashes and source fingerprints prevent an old visual review from
+silently becoming evidence for a new implementation.
 
-Core code fingerprint: `1bc814bac1e1df9a37ef09782b6938c35cf77c9116e8339c31b3ff4493428609`.
+Core code fingerprint:
 
-Data bundle: `88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47`.
+    3b2819217c57e1fbfd6a458b9989e1a464c5f3d8929bfb2088bb3305bc8db373
 
-## What this checkpoint does not establish
+Data bundle:
 
-It does not establish current bank exposures, financial losses, operational
-forecast validity, independent fire-perimeter accuracy, production security,
-multi-user load capacity, successful PostGIS execution, a passing cloud build,
-or a verified browser presentation. The model's incremental Brier interval
-against the area/season baseline includes zero, and only six test weeks exist.
+    88d94aa6799c9264b34546cf3181febe76c8730bf8b443e5b6a29e6601b99e47
 
-Run the open gates in `docs/deployment.md` before a public employer demonstration.
-The detailed pytest/TAP outputs, coverage JSON, held-out predictions, case study,
-source ledger, and benchmark support review without fabricated success claims.
+## Scope and limits
+
+HMDA measures historical reported lending activity, not current bank exposures.
+Thermal detections and assumed buffers do not identify burned properties or losses.
+The model is an exploratory satellite-detection hindcast, with 24 positive test
+labels and six target weeks. Its incremental Brier interval against the stronger
+area/season baseline includes zero. Conditional sensitivity quantiles are not
+confidence intervals or credit-loss estimates.
+
+The initial source reconstruction receipt remains archived evidence. The monthly
+public-data pipeline builds review candidates without changing the frozen case.
+Chromium checks and rendered screenshot inspection do not certify accessibility,
+production security, multi-user capacity, or a live deployment. Production hosting,
+authentication, operational monitoring, backups, and load validation remain
+deployment-specific work described in the runbook.

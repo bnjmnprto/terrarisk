@@ -12,17 +12,19 @@ bundle; `/health` is liveness only. Cutoff/buffer/window/mode parameters are
 validated, database errors fail explicitly, and model reports from another
 bundle are rejected.
 
-## Database and container gate
+## Database, container, and browser gates
 
-Docker and an executable PostgreSQL service were unavailable in the build
-environment. Four PostGIS integration tests are explicitly skipped there;
-that is not a passing database gate. The Dockerfile, Compose lifecycle, and
-GitHub Actions jobs have not been executed. Run the following on a Docker host
-before treating this as a validated PostGIS deployment:
+The repository has separate research, PostGIS, and container/application jobs.
+The container job tests a reference image, starts the complete Compose stack,
+and runs the browser suite with a required PostGIS backend. Consult the current
+[verification receipt](../reports/validation.md); a configured job or a stale
+source fingerprint is not passing evidence.
 
-1. Create a new private repository for TERRARISK and push this source. Do not
-   copy it into an existing portfolio project. Run the `Research and PostGIS
-   checks` workflow. Require the research, PostGIS, and container jobs to pass.
+To reproduce the complete stack on a Docker host:
+
+1. Run `Research, PostGIS, and application checks` on the source being reviewed.
+   Require the research, PostGIS, and container jobs to pass. The monthly refresh
+   job produces a separate data-review candidate and does not replace this gate.
 2. Locally create `.env` from `.env.example` and generate a URL-safe password
    (for example, a random hex string). Run `docker compose config`, then
    `docker compose up --build`. Confirm `/ready` reports `postgis`.
@@ -39,8 +41,9 @@ uv run --frozen --extra dev pytest -m postgis -v
    observation window, tract selection with keyboard and pointer, strict-mode
    rejection clearing old values, scenario recomputation, CSV export, source
    ledger, and evaluation tables. Test narrow screens and reduced-motion mode.
-   Browser QA was not run in this environment; Node checks verify syntax and
-   presentation helpers only.
+   The [Chromium suite](browser_qa.md) exercises these flows against the real
+   application. Rendered screenshot review is recorded separately. Screen-reader
+   certification and real-device Safari behavior are not established by that suite.
 
 ## Production layout
 

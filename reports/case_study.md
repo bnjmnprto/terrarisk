@@ -49,4 +49,4 @@ The paired target-week bootstrap Brier-difference interval for the full logistic
 
 Exact source versions were retrieved in 2026. This is observation-time archive reconstruction; strict historical version availability is unsupported. The source ledger and README identify the case's cohort, exclusions, geography, and data versions.
 
-Read `validation.md` for executed checks. PostGIS parity, the container build, and visual browser QA remain pending in this checkpoint. Do not advertise this build as a production bank-risk model or a verified deployment.
+Read `validation.md` for the current source-specific research, PostGIS, Compose, browser, and rendered-review evidence. A passing application stack is a portfolio research result; it does not establish a production bank-risk model or a remotely hosted service.

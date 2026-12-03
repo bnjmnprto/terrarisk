@@ -1,17 +1,20 @@
 # Development stages
 
-| Stage | Gate / evidence | Status in this checkpoint |
+| Stage | Gate / evidence | How to verify |
 |---|---|---|
-| Portfolio and brief | Read-only code/SQL/test review at recorded tree hashes; recovered TERRARISK scope | Complete |
-| Public data contracts | Real source receipts, cohort accounting, tract vintage/CRS, source and bundle hashes | Passed |
-| Reproducible research core | Source rebuild matches all three Parquet files byte for byte; spatial/time/uncertainty tests | Passed |
-| Statistical evaluation | Real held-out predictions, proper scores, calibration, baselines/ablation, weak-support refusal | Passed as exploratory research; no operational validation |
-| API/application code | HTTP flow/error tests; Node syntax/helper checks; matching bundle/version metadata | Automated checks passed; visual browser gate pending |
-| PostGIS integration | Real database migration/load, three reference parity cases, idempotent load | Pending; four explicit skips in this environment |
-| Container/deployment | Build, health/readiness, actual database-backed application and browser QA | Prepared, not executed or deployed |
+| Portfolio and brief | Read-only code/SQL/test review at recorded tree hashes; bounded TERRARISK scope | docs/portfolio_review.md |
+| Public data contracts | Real receipts, cohort accounting, tract vintage/CRS, source and bundle hashes | verify command and research tests |
+| Reproducible research core | Initial byte-identical reconstruction receipt retained; current bundle verified; spatial/time/uncertainty checks | reports/reproduction.json and current research job |
+| Statistical evaluation | Held-out predictions, scores, calibration, baselines/ablation, weak-support refusal | Model card, held-out prediction artifact, research job |
+| API/application | HTTP flow/error tests, Node helpers, strict-mode recovery, delayed/failed responses | Research and Chromium suites |
+| PostGIS integration | Database migration/load, three reference parity cases, idempotent load | Four integration tests in the PostGIS job |
+| Container/application | Reference image, Compose startup, actual database-backed browser flows | Container job and browser artifact |
+| Rendered review | Desktop/tablet/phone screens, usable controls, explicit interpretation | Browser review receipt and screenshot hashes |
+| Portfolio handoff | Current source/data-specific verification, README, demonstration, interview walkthrough | reports/validation.md is the authoritative current status |
 
-Do not expand to more hazards or advertise a production system until the open
-database/container/browser gates pass. The next research expansion should be
+The verified case is a portfolio research release. A public production service
+requires the additional hosting and operations work in the deployment runbook.
+The next research expansion should be
 multi-year/event-blocked wildfire observation evaluation with independent labels
 and coverage covariates, not an unvalidated loss model. A genuine current-exposure
 case requires legitimate collateral/balance data rather than relabeling HMDA.

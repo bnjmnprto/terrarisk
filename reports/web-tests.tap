@@ -2,31 +2,31 @@ TAP version 13
 # Subtest: the replay slider covers exactly the case window
 ok 1 - the replay slider covers exactly the case window
   ---
-  duration_ms: 1.63633
+  duration_ms: 1.382778
   type: 'test'
   ...
 # Subtest: missing data never formats as a financial result
 ok 2 - missing data never formats as a financial result
   ---
-  duration_ms: 0.220962
+  duration_ms: 0.164533
   type: 'test'
   ...
 # Subtest: API cutoff is explicit UTC end of day and preserves mode
 ok 3 - API cutoff is explicit UTC end of day and preserves mode
   ---
-  duration_ms: 0.216836
+  duration_ms: 0.231642
   type: 'test'
   ...
 # Subtest: Polygon and MultiPolygon display projection stays finite
 ok 4 - Polygon and MultiPolygon display projection stays finite
   ---
-  duration_ms: 0.67212
+  duration_ms: 0.50921
   type: 'test'
   ...
 # Subtest: data labels are escaped and overlap color is bounded
 ok 5 - data labels are escaped and overlap color is bounded
   ---
-  duration_ms: 0.342134
+  duration_ms: 0.419268
   type: 'test'
   ...
 1..5
@@ -37,4 +37,4 @@ ok 5 - data labels are escaped and overlap color is bounded
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 136.28796
+# duration_ms 97.066776

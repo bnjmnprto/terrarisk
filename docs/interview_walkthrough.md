@@ -20,8 +20,7 @@ area, and separating a lending allocation assumption from actual bank exposure.â
    Trace one tract rather than memorizing the whole package.
 4. **`sql/replay.sql` and `db.py`**: parameterized spatial SQL, partitions and
    indexes, transactional loading, advisory locking, and the reference/parity
-   contract. Be explicit that actual database execution remains an open gate
-   until its CI job passes.
+   contract. Point to the actual PostGIS job and its tested source fingerprint.
 5. **`uncertainty.py`**: the beta allocation assumption, conservative public
    rounding bounds, reproducible simulations, and why these are conditional
    sensitivity ranges rather than confidence intervals.
@@ -31,6 +30,8 @@ area, and separating a lending allocation assumption from actual bank exposure.â
 7. **`api.py` and `web/`**: consistent metadata, rejected strict replay, error
    handling, no silent backend switch, and an application that recomputes real
    values instead of displaying invented charts.
+   Explain why export is disabled during replay and why an old sensitivity
+   response must not be rendered after its assumptions have changed.
 
 ## Questions to be able to answer
 
@@ -72,10 +73,11 @@ can share fire episodes, so random rows would overstate independence. This
 design uses time separation, target-window purging, and held-out counties;
 multi-year/event-blocked replication is still needed.
 
-**What has actually been verified?** Read `reports/validation.md`. Distinguish
-passed Python/HTTP/Node tests and the reproduced source bundle from unexecuted
-database, container, and visual-browser gates. Never describe a prepared workflow
-as a successfully executed deployment.
+**What has actually been verified?** Read `reports/validation.md` and the linked
+CI receipt. The code fingerprint, bundle ID, job conclusions, test counts, and
+screenshot hashes make the claim inspectable. Distinguish reference-backend
+tests, PostGIS parity tests, browser checks through Compose, and rendered image
+inspection. A tested application stack does not imply a remotely hosted service.
 
 ## A five-minute demonstration
 

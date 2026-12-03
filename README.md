@@ -10,12 +10,18 @@ reference engine, and a satellite-detection hindcast. PostgreSQL/PostGIS provide
 the production spatial SQL implementation. FastAPI serves an interactive map,
 historical replay, scenario sensitivity, model diagnostics, and a source ledger.
 
-**Release status: tested local research build; production gates remain open.**
 The bundled reference engine and API work without database setup or source
-downloads. PostGIS parity tests, a Docker build, and visual browser QA have not
-been executed in the build environment. CI contains separate gates for the
-database and container. Nothing has been published or pushed to an existing
-GitHub project. See [the validation report](reports/validation.md).
+downloads. The release workflow checks the research core, real PostGIS parity,
+container startup, and browser flows through a full Compose stack. The
+[verification report](reports/validation.md) records the tested source fingerprint
+and actual gate results. This is a portfolio research application with deployment
+preparation; a remotely hosted production service is a separate step.
+
+![Historical replay of the bundled public-data case](docs/images/replay-desktop.png)
+
+For a quick review, follow the [five-minute demonstration](docs/demo_walkthrough.md),
+then read the [architecture](docs/architecture.md), [model card](docs/model_card.md),
+and [verification evidence](reports/validation.md).
 
 ## What the case study measures
 
@@ -28,6 +34,12 @@ GitHub project. See [the validation report](reports/validation.md).
 * 12,228 spatially matched cohort originations; one eligible record has no
   matching tract and is excluded and audited.
 
+The detection hindcast is deliberately narrow: 24 positive test labels across
+six target weeks and two held-out counties. Logistic regression improves the
+point estimate over the area/season baseline, but the exploratory Brier-difference
+interval includes zero. Incremental predictive value remains uncertain. See the
+[case study](reports/case_study.md) for the measured results and assumptions.
+
 **HMDA is a flow of reported mortgage activity. It is not current holdings,
 outstanding balances, property-level collateral, or realized losses.** Thermal
 detections are observations, not fire counts. Assumed proximity buffers are
@@ -37,9 +49,11 @@ API, exports, and reports carry these distinctions.
 ## Start on your laptop
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
-Linux and macOS are supported by the dependency lock. From the extracted project:
+Linux and macOS are supported by the dependency lock:
 
 ```bash
+git clone https://github.com/bnjmnprto/terrarisk.git
+cd terrarisk
 uv sync --frozen --extra dev
 uv run --frozen terrarisk verify
 uv run --frozen uvicorn terrarisk.api:app --host 127.0.0.1 --port 8000
@@ -48,10 +62,11 @@ uv run --frozen uvicorn terrarisk.api:app --host 127.0.0.1 --port 8000
 Open `http://127.0.0.1:8000`. API documentation is at `/docs`. No NASA key, paid
 service, database, map tiles, or live download is needed for this bundled case.
 Dependency installation needs network access; subsequent research commands
-can use the included verified public extract offline.
+can use the included verified public extract offline. The optional Swagger UI at
+`/docs` loads its JavaScript and stylesheet from a CDN.
 
 ```bash
-uv run --frozen --extra dev pytest
+uv run --frozen --extra dev pytest -m 'not postgis and not browser'
 node --test tests/web.test.mjs
 uv run --frozen terrarisk replay --cutoff 2020-08-22T23:59:59Z
 uv run --frozen terrarisk evaluate
@@ -60,6 +75,17 @@ uv run --frozen python scripts/write_research_report.py
 ```
 
 The Node tests need Node 20 or later and have no npm dependencies.
+
+The Chromium gate checks actual controls, downloads, response races, failures,
+and 1440/768/390-pixel layouts. To run it against a locally started reference API:
+
+```bash
+make test-browser
+```
+
+The test fixture starts and stops that API automatically. CI also runs the same
+suite against the PostGIS-backed Docker Compose application. See
+[browser verification](docs/browser_qa.md) for setup, evidence, and coverage limits.
 
 ## Rebuild from public originals
 
@@ -117,10 +143,10 @@ export TERRARISK_DATABASE_URL='postgresql://user:password@host:5432/terrarisk'
 uv run --frozen terrarisk db-load
 ```
 
-Use a separate reader login for serving. A configured database failure returns
+Use a separate reader login for production serving. A configured database failure returns
 an error; it never silently substitutes the reference engine. See the
-[deployment runbook](docs/deployment.md) for the open release gates and exact
-verification commands. This is preparation, not a deployed or certified system.
+[deployment runbook](docs/deployment.md) for exact verification commands and the
+additional requirements for a hosted service.
 
 ## Why this extends the existing portfolio
 
